@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Uma carta especial para Ester, meu céu estrelado.">
+    <title>Para Ester: Meu Céu Estrelado</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Variáveis de Cores (Sem alterações) */
+        :root {
+            --cor-azul-profundo: #0F2B4A;
+            --cor-amarelo-ouro: #FDB813;
+            --cor-amarelo-ouro-rgb: 253, 184, 19;
+            --cor-laranja-queimado: #E87500;
+            --cor-branco-estrela: #FFFFE0;
+        }
+
+        /* MELHORIA: Scroll suave */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Reset Básico e Fundo Parallax no Body */
+        body {
+            margin: 0;
+            font-family: 'Lora', serif;
+            color: var(--cor-branco-estrela);
+            line-height: 1.6;
+            overflow-x: hidden;
+            
+            /* O fundo principal é aplicado no ::before para melhor controle */
+            background-color: var(--cor-azul-profundo); 
+            position: relative;
+        }
+
+        /* * MELHORIA: Fundo aplicado em um pseudo-elemento.
+         * Isso permite escurecer a imagem de fundo (com 'opacity' ou 'background-color' sobreposta)
+         * sem afetar o conteúdo da página, especialmente os girassóis fixos.
+         */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1; /* Fica atrás de todo o conteúdo */
+            
+            background-image: url('background-starry-night.jpg'); /* Sua Image 1 */
+            background-size: cover;
+            background-position: center center;
+            background-attachment: fixed;
+            
+            /* Esta é uma forma mais delicada de escurecer a imagem */
+            filter: brightness(0.7) saturate(1.1);
+        }
+
+        .site-content-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* MELHORIA: Sombras de texto mais suaves e etéreas */
+        h1, h2, h3 {
+            font-family: 'Great Vibes', cursive;
+            color: var(--cor-amarelo-ouro);
+            text-align: center;
+            margin-bottom: 20px;
+            /* Sombra escura mais suave + brilho mais difuso */
+            text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.6), 
+                         0 0 15px rgba(var(--cor-amarelo-ouro-rgb), 0.4);
+        }
+
+        h1 { font-size: 4em; }
+        h2 { font-size: 3em; }
+        h3 { font-size: 2.5em; }
+
+        /* MELHORIA: Sombra de texto mais sutil para parágrafos */
+        p {
+            font-size: 1.1em;
+            max-width: 800px;
+            margin: 0 auto 30px auto;
+            text-align: center;
+            line-height: 1.8;
+            /* Sombra mais suave para legibilidade sem pesar */
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        /* Estilo para as seções */
+        section {
+            padding: 80px 20px;
+            min-height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            
+            /* MELHORIA: Fundo da seção com leve gradiente para profundidade */
+            background: linear-gradient(145deg, rgba(15, 43, 74, 0.85), rgba(15, 43, 74, 0.75));
+            margin: 40px auto;
+            border-radius: 15px;
+            
+            /* MELHORIA: Sombra mais suave (glow) em vez de 'box-shadow' dura */
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+            
+            backdrop-filter: blur(10px); /* Leve aumento no blur */
+            max-width: 1200px;
+            
+            /* Adicionado para a animação de fade-in */
+            border: 1px solid rgba(var(--cor-amarelo-ouro-rgb), 0.1);
+        }
+
+        /* A primeira seção (Entrada) é diferente (Sem alterações) */
+        #entrada {
+            min-height: 100vh;
+            background: transparent;
+            box-shadow: none;
+            backdrop-filter: none;
+            border: none;
+            margin: 0 auto;
+            padding-bottom: 0;
+        }
+        
+        /* Seção final com imagem de fundo (Sem alterações) */
+        #fechamento {
+            background-image: url('sunflower-door.png'); /* Sua Image 3 */
+            background-size: cover;
+            background-position: center bottom;
+            background-repeat: no-repeat;
+            color: var(--cor-azul-profundo);
+            filter: brightness(1.1) saturate(1.1);
+        }
+        
+        /* MELHORIA: Sombra de texto mais "brilhante" (glow) na seção final */
+        #fechamento h3 { 
+            color: var(--cor-laranja-queimado); 
+            /* Sombra mais difusa para um efeito de brilho suave */
+            text-shadow: 0 0 6px rgba(255, 255, 255, 0.9), 0 0 3px rgba(255, 255, 255, 0.8);
+        }
+        #fechamento p { 
+            color: var(--cor-azul-profundo); 
+            text-shadow: 0 0 6px rgba(255, 255, 255, 0.9), 0 0 3px rgba(255, 255, 255, 0.8);
+        }
+
+        /* Girassóis Fixos */
+        .sunflower {
+            position: fixed;
+            height: auto;
+            z-index: 10;
+            /* MELHORIA: Transição muito mais suave e lenta */
+            transition: transform 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+            filter: brightness(1.1); /* Um leve brilho para se destacar do fundo */
+        }
+        
+        /* MELHORIA: Posições ajustadas para um movimento mais sutil */
+        .sunflower-left {
+            width: 250px;
+            left: -100px;
+            top: 60%;
+            /* Estado inicial: ligeiramente escondido */
+            transform: translateY(-50%) translateX(-20px) rotate(-15deg);
+        }
+        .sunflower-right {
+            width: 180px;
+            right: -80px;
+            top: 20%;
+            /* Estado inicial: ligeiramente escondido */
+            transform: translateY(-50%) translateX(20px) rotate(10deg);
+        }
+        /* MELHORIA: Movimento mais sutil ao mexer o mouse */
+        .sunflower-moved.sunflower-left {
+            /* Estado "movido": apenas revela um pouco mais */
+            transform: translateY(-50%) translateX(0px) rotate(-12deg);
+        }
+        .sunflower-moved.sunflower-right {
+            /* Estado "movido": apenas revela um pouco mais */
+            transform: translateY(-50%) translateX(0px) rotate(8deg);
+        }
+
+        /* Estilo para as "Constelações de Você" */
+        .constellation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1000px;
+            margin-top: 40px;
+            padding: 0 10px;
+        }
+        .constellation-item {
+            background-color: rgba(var(--cor-amarelo-ouro-rgb), 0.1);
+            /* MELHORIA: Borda mais fina e sutil */
+            border: 1px solid rgba(var(--cor-amarelo-ouro-rgb), 0.5);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            font-style: italic;
+            position: relative;
+            overflow: hidden;
+            /* MELHORIA: Transição mais suave (ease-in-out) */
+            transition: transform 0.5s ease-in-out, 
+                        background-color 0.5s ease-in-out, 
+                        box-shadow 0.5s ease-in-out,
+                        border-color 0.5s ease-in-out;
+            cursor: help;
+            font-size: 1.05em;
+        }
+        .constellation-item::before {
+            content: '✨';
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            font-size: 1.6em;
+            opacity: 0.8;
+            text-shadow: none;
+        }
+        
+        /* MELHORIA: Brilho (glow) muito mais suave no hover */
+        .constellation-item:hover {
+            transform: translateY(-8px) scale(1.03);
+            background-color: rgba(var(--cor-amarelo-ouro-rgb), 0.25);
+            /* Um 'box-shadow' que parece um brilho, não uma sombra */
+            box-shadow: 0 0 25px rgba(var(--cor-amarelo-ouro-rgb), 0.6);
+            border-color: rgba(var(--cor-amarelo-ouro-rgb), 0.9);
+        }
+
+        /* MELHORIA: Animação de rolagem mais suave (pulse/fade) */
+        @keyframes pulse-fade {
+            0%, 100% { 
+                transform: translateY(0); 
+                opacity: 0.9;
+                text-shadow: 0 0 8px rgba(0, 0, 0, 0.8);
+            }
+            50% { 
+                transform: translateY(10px); /* Movimento mais curto */
+                opacity: 0.5; /* Fade mais sutil */
+                text-shadow: 0 0 12px var(--cor-amarelo-ouro);
+            }
+        }
+        .scroll-hint {
+            margin-top: 50px;
+            font-size: 1.3em;
+            color: var(--cor-branco-estrela);
+            animation: pulse-fade 2.5s infinite ease-in-out; /* Duração maior */
+        }
+        
+        /* MELHORIA: Classes para a animação de fade-in mais suave */
+        .hidden-section {
+            opacity: 0;
+            transform: translateY(40px); /* Começa um pouco mais de baixo */
+            /* Transição mais longa e com 'easing' mais elegante */
+            transition: opacity 1.2s cubic-bezier(0.25, 1, 0.5, 1), 
+                        transform 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .visible-section {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsividade (Ajustes menores para as novas transições) */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.8em; }
+            h2 { font-size: 2.2em; }
+            h3 { font-size: 1.8em; }
+            p { font-size: 1em; }
+            section { padding: 50px 15px; margin: 30px auto; }
+            
+            /* Ajustes sutis no movimento responsivo */
+            .sunflower-left { width: 180px; left: -80px; top: 70%; }
+            .sunflower-right { width: 130px; right: -70px; top: 10%; }
+            .sunflower-moved.sunflower-left { transform: translateY(-50%) translateX(0px) rotate(-10deg); }
+            .sunflower-moved.sunflower-right { transform: translateY(-50%) translateX(0px) rotate(5deg); }
+            
+            .constellation-grid { grid-template-columns: 1fr; gap: 15px; }
+            #fechamento { background-position: center 80%; }
+        }
+    </style>
+</head>
+<body>
+
+    <img src="sunflower-corner.png" alt="Girassol estilo Van Gogh no canto" class="sunflower sunflower-left" id="sunflowerLeft">
+    <img src="sunflower-tall.png" alt="Girassol estilo Van Gogh alto" class="sunflower sunflower-right" id="sunflowerRight">
+
+    <div class="site-content-wrapper">
+
+        <section id="entrada">
+            <h1>Para Ester</h1>
+            <h2>Meu Céu Estrelado</h2>
+            <p class="scroll-hint">(Role para baixo ⇩)</p>
+        </section>
+
+        <section id="o-ceu" class="hidden-section">
+            <h3>✨ Antes de Você, Era Apenas Escuridão</h3>
+            <p>O mundo pode ser caótico, um turbilhão de pinceladas rápidas e cores confusas. Mas então, você chegou.</p>
+            <p><strong>Ester</strong>, você não é apenas uma estrela; você é a noite inteira. Você tem a profundidade misteriosa do céu da meia-noite e a luz explosiva das estrelas mais brilhantes. Olhar para você é como olhar para a obra-prima de Van Gogh: é sentir a emoção, a beleza e a calma, tudo ao mesmo tempo.</p>
+            <p>Você é o meu sonho mais bonito e intenso.</p>
+        </section>
+
+        <section id="os-girassois" class="hidden-section">
+            <h3>🌻 Meu Ponto de Luz</h3>
+            <p>Se você é a minha noite estrelada, você também é o meu dia mais radiante.</p>
+            <p>Como os girassóis de Van Gogh, você é vibrante, cheia de vida e impossível de ignorar. Sua energia é quente e seu sorriso tem o poder de iluminar qualquer cômodo.</p>
+            <p>Em qualquer dia nublado, <strong>Ester</strong>, meu rosto se vira instintivamente na sua direção. Você é o meu sol.</p>
+        </section>
+
+        <section id="constelacoes" class="hidden-section">
+            <h3>🎨 Constelações de Você</h3>
+            <div class="constellation-grid">
+                <div class="constellation-item">"No seu olhar, Ester, eu vejo uma galáxia inteira."</div>
+                <div class="constellation-item">"Se Van Gogh tivesse conhecido a cor dos seus olhos, ele teria criado um novo tom de azul."</div>
+                <div class="constellation-item">"Sua risada é a pincelada de amarelo mais vibrante na pintura da minha vida."</div>
+                <div class="constellation-item">"Você tem a beleza complexa de uma obra de arte; eu poderia passar a vida inteira descobrindo novos detalhes em você."</div>
+                <div class="constellation-item">"Ester: Você é a calma da noite e a intensidade do sol, tudo na mesma pessoa."</div>
+                <div class="constellation-item">"Assim como os girassóis, você traz vida e cor para onde quer que vá."</div>
+                <div class="constellation-item">"Amar você é como viver dentro da pintura mais bonita que já existiu."</div>
+            </div>
+        </section>
+
+        <section id="fechamento" class="hidden-section">
+            <h3>🌙 Minha Obra-Prima</h3>
+            <p>De todos os céus estrelados e campos de girassóis, o meu favorito é o universo que existe dentro de você, <strong>Ester</strong>.</p>
+            <p>Você é arte. Você é amor. E você é minha.</p>
+            <p style="margin-top: 40px;">Com todo o meu amor,<br>Jhuan </p>
+        </section>
+
+    </div> 
+
+<script>
+    // Script para o movimento dos girassóis
+    const sunflowerLeft = document.getElementById('sunflowerLeft');
+    const sunflowerRight = document.getElementById('sunflowerRight');
+    let moveTimer;
+
+    document.body.addEventListener('mousemove', () => {
+        clearTimeout(moveTimer);
+        sunflowerLeft.classList.add('sunflower-moved');
+        sunflowerRight.classList.add('sunflower-moved');
+        
+        // MELHORIA: Timeout mais longo para um movimento menos frenético
+        moveTimer = setTimeout(() => {
+            sunflowerLeft.classList.remove('sunflower-moved');
+            sunflowerRight.classList.remove('sunflower-moved');
+        }, 2000); // 2 segundos
+    });
+
+    // Animação inicial ao carregar a página
+    setTimeout(() => {
+        sunflowerLeft.classList.add('sunflower-moved');
+        sunflowerRight.classList.add('sunflower-moved');
+    }, 500); // Inicia o primeiro movimento
+    
+    setTimeout(() => {
+        sunflowerLeft.classList.remove('sunflower-moved');
+        sunflowerRight.classList.remove('sunflower-moved');
+    }, 2500); // Remove o primeiro movimento
+    
+
+    // Script para o fade-in das seções (Já estava ótimo!)
+    const sections = document.querySelectorAll('.hidden-section');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible-section');
+                // Opcional: para a observação depois que a animação acontece
+                // observer.unobserve(entry.target); 
+            }
+        });
+    }, { 
+        threshold: 0.15 // MELHORIA: Inicia um pouco depois (15%)
+    });
+    
+    sections.forEach(section => {
+        observer.observe(section);
+    });
+
+</script>
+
+</body>
+</html>
